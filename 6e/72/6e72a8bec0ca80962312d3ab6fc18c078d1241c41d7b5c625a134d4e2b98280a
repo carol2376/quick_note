@@ -5,6 +5,8 @@
 - Set `REA_GHIDRA_DIAGNOSTICS_DIR` to keep Ghidra logs after a session closes. A manifest records which logs were saved, incomplete or unavailable. [#8199](https://github.com/morluto/rea/pull/8199).
 - Report Anvil sector allocations that extend past the end of the file while retaining intact chunk payloads. [#24667](https://github.com/morluto/rea/pull/24667). Thanks @XiaoBinGan.
 
+- Skip building JavaScript comparison examples when a CLI or MCP session does not request them. [#15080](https://github.com/morluto/rea/issues/15080).
+
 - Reuse completed size checks when linking and reading the same immutable MCP Evidence. Each read still checks the session and its current response limits. [#1065](https://github.com/morluto/rea/issues/1065).
 
 - Keep MCP Evidence recovery within the connection's input allowance and offer bundle export when paging cannot fit. [#1065](https://github.com/morluto/rea/issues/1065).
@@ -183,6 +185,8 @@
 
 - Keep ISO 9660 images recognizable when their system area starts with `NSO0` and contains no complete Switch executable layout. [#16515](https://github.com/morluto/rea/issues/16515).
 
+- Reject invalid DER booleans and redundant integer sign bytes in Apple property lists. Keep required sign bytes on positive and negative integers. [#24939](https://github.com/morluto/rea/pull/24939) Thanks @XiaoBinGan.
+
 - Reject DER property lists with indefinite lengths or extra length octets, including inside a dictionary entry. [#24846](https://github.com/morluto/rea/pull/24846). Thanks @XiaoBinGan.
 
 - Keep the parsed Apple IPS report and flag incomplete Mach-O reads as integrity failures instead of reporting an unreadable image.
@@ -342,6 +346,8 @@
 - Identify the offset and field of an undersized Mach-O load command. Include the available and required bytes when a command read ends early. [#24470](https://github.com/morluto/rea/pull/24470). Thanks @xu91102.
 
 - Report a short Mach-O header or load command table with byte counts bounded to the selected slice. Keep impossible command counts distinct from truncation.
+
+- Flag an El Torito boot catalog sector outside the declared ISO 9660 volume and point to the first boot record that names it. [#24938](https://github.com/morluto/rea/pull/24938) Thanks @XiaoBinGan.
 
 - Report nonzero reserved bytes in primary and selected Joliet ISO 9660 volume descriptors while keeping the directory listing. [#24897](https://github.com/morluto/rea/pull/24897). Thanks @XiaoBinGan.
 
@@ -1922,6 +1928,8 @@
 - Keep identified JVM classes in the Android application graph when their APK entries use other extensions, including misleading `.dex` names.
 
 - Report the available and required byte counts when Android vbmeta headers or image bodies are truncated. [#21147](https://github.com/morluto/rea/pull/21147). Thanks @2SinceJuly.
+
+- Report missing or malformed CMS content type identifiers in APK v1 blocks and Apple provisioning profiles, even when the payload is detached. [#24935](https://github.com/morluto/rea/pull/24935) Thanks @XiaoBinGan.
 
 - Report malformed CMS version fields in APK v1 blocks and Apple provisioning profiles, including a SignerInfo version that disagrees with its identifier. [#24899](https://github.com/morluto/rea/pull/24899). Thanks @XiaoBinGan.
 
